@@ -17,12 +17,12 @@ setuptools.setup(
     url="https://github.com/nbuchwitz/nc_dnsapi",
     classifiers=[
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 2.7",
         "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
         "Operating System :: OS Independent",
     ],
+    python_requires=">=3.9",
     install_requires=[
         "requests",
     ],
-    packages=setuptools.find_packages(),
+    packages=["nc_dnsapi"],
 )
