@@ -102,7 +102,7 @@ class Client(object):
 
                 raise Exception(exception_message)
         else:
-            raise Exception("f{response.reason} ({response.status_code})")
+            raise Exception(f"{response.reason} ({response.status_code})")
 
     def logout(self):
         self.request("logout")
