@@ -12,22 +12,24 @@ with Client(customer, api_key, api_password) as api:
     # fetch records
     records = api.dns_records("example.com")
     for record in records:
-	print(record)
-    
+        print(record)
+
     # fetch zone details
     zone = api.dns_zone("example.com")
     print(zone)
-    
+
     # update single record
     api.update_dns_record("example.com", DNSRecord("my-hostname", "A", "127.0.0.2", id=108125))
-    
+
     # update list of records
-    api.update_dns_record("example.com", [ DNSRecord("my-hostname", "A", "127.0.0.2", id=108125), 
-        DNSRecord("my-hostname2", "A", "127.0.0.2", id=108126)])
-        
+    api.update_dns_records("example.com", [
+        DNSRecord("my-hostname", "A", "127.0.0.2", id=108125),
+        DNSRecord("my-hostname2", "A", "127.0.0.2", id=108126),
+    ])
+
     # delete record
     api.delete_dns_record("example.com", DNSRecord("my-hostname", "A", "127.0.0.2", id=108125))
-    
+
     # add record
     api.add_dns_record("example.com", DNSRecord("another-host", "AAAA", "::1"))
 
