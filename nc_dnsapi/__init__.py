@@ -83,8 +83,13 @@ class Client(object):
                 "action": action,
                 "param": params
             }),
-            timeout=self.__api_timeout
+            timeout=self.__api_timeout,
+            # The request contains the credentials
+            allow_redirects=False
         )
+
+        if response.is_redirect:
+            raise Exception("API request was redirected")
 
         if response.ok:
             data = response.json()
