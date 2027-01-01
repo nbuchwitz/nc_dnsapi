@@ -4,11 +4,10 @@ on:
 name: Release
 
 permissions:
-  contents: write # GitHub release
-  id-token: write # PyPI trusted publishing
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -32,11 +31,33 @@ jobs:
         run: |
           test -f "dist/nc_dnsapi-${GITHUB_REF_NAME#v}.tar.gz"
 
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  # Separate job to keep the tokens away from the build tools
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # GitHub release
+      id-token: write # PyPI trusted publishing
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
 
       - name: Create GitHub release
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz --verify-tag --generate-notes
+          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
