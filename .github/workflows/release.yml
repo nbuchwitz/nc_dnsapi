@@ -7,6 +7,9 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -40,7 +43,7 @@ jobs:
 
   # Separate job to keep the tokens away from the build tools
   publish:
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write # GitHub release
